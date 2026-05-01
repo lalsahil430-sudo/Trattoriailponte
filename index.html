@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trattoria Il Ponte – Firenze</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --marrone:       #6b3a1f;
+  --marrone-scuro: #3e1f0a;
+  --marrone-medio: #8c4a25;
+  --marrone-chiaro:#b07850;
+  --sabbia:        #f2e8d5;
+  --sabbia-scura:  #e0ceaf;
+  --avorio:        #faf6ee;
+  --ocra:          #c9922a;
+  --verde-oliva:   #5a5a2a;
+  --testo:         #2e160a;
+  --testo-muted:   #7a5a3a;
+  --bianco:        #fffdf8;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--avorio); color: var(--testo); font-family: 'Lora', serif; overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  transition: background 0.4s;
+}
+nav.scrolled {
+  background: rgba(250,246,238,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--sabbia-scura);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-style: italic;
+  color: var(--marrone); text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: 'Nunito', sans-serif; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--marrone-scuro); text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--ocra); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--marrone-scuro);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 5rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(107,58,31,0.6) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(201,146,42,0.15) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge {
+  font-family: 'Nunito', sans-serif; font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--ocra);
+  border: 1px solid rgba(201,146,42,0.4);
+  padding: 0.5rem 1.5rem;
+  margin-bottom: 2rem; display: inline-block;
+  opacity: 0; animation: su 0.8s 0.2s forwards;
+  position: relative;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 1.0; color: var(--sabbia);
+  margin-bottom: 0.2rem;
+  opacity: 0; animation: su 0.9s 0.4s forwards;
+  position: relative;
+}
+.hero-title em { font-style: italic; color: var(--ocra); display: block; }
+.hero-sub {
+  font-family: 'Lora', serif; font-size: 1.1rem; font-style: italic;
+  color: rgba(242,232,213,0.55);
+  margin-bottom: 3rem;
+  opacity: 0; animation: su 0.9s 0.6s forwards;
+  position: relative;
+}
+.hero-actions {
+  display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: su 0.9s 0.8s forwards;
+  position: relative;
+}
+.btn-primary {
+  background: var(--marrone-medio); color: var(--sabbia);
+  font-family: 'Nunito', sans-serif; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; padding: 1rem 2.2rem;
+  border: 2px solid var(--marrone-medio);
+  transition: background 0.3s, border-color 0.3s;
+}
+.btn-primary:hover { background: var(--marrone); border-color: var(--marrone); }
+.btn-outline {
+  background: transparent; color: var(--sabbia);
+  font-family: 'Nunito', sans-serif; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; padding: 1rem 2.2rem;
+  border: 2px solid rgba(242,232,213,0.3);
+  transition: border-color 0.3s, background 0.3s;
+}
+.btn-outline:hover { border-color: var(--sabbia); background: rgba(242,232,213,0.08); }
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem;
+  opacity: 0; animation: su 0.9s 1s forwards;
+  position: relative;
+}
+.hero-stat { text-align: center; }
+.hero-stat-num {
+  font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--ocra); line-height: 1;
+}
+.hero-stat-label {
+  font-family: 'Nunito', sans-serif; font-size: 0.6rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(242,232,213,0.45); margin-top: 0.2rem;
+}
+.hero-sep { width: 1px; background: rgba(242,232,213,0.15); }
+
+/* ── SEZIONI COMUNI ── */
+section { padding: 6rem 0; }
+.inner { max-width: 1180px; margin: 0 auto; padding: 0 4rem; }
+.label {
+  font-family: 'Nunito', sans-serif; font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--marrone-chiaro); margin-bottom: 0.8rem;
+}
+.titolo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1; color: var(--marrone-scuro);
+  margin-bottom: 1.2rem;
+}
+.titolo em { font-style: italic; color: var(--marrone-medio); }
+.lineetta { width: 2.5rem; height: 2px; background: var(--ocra); margin-bottom: 2rem; }
+
+/* ── CHI SIAMO ── */
+.chi-siamo { background: var(--sabbia); }
+.chi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.chi-testo p {
+  font-size: 1.05rem; line-height: 1.9; color: var(--testo-muted); margin-bottom: 1.4rem;
+}
+.chi-testo p strong { color: var(--marrone-scuro); font-weight: 500; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.stat-box {
+  background: var(--avorio);
+  padding: 1.4rem 1.6rem;
+  border-left: 3px solid var(--ocra);
+}
+.stat-n {
+  font-family: 'Playfair Display', serif; font-size: 2rem;
+  color: var(--marrone-medio); line-height: 1;
+}
+.stat-l {
+  font-family: 'Nunito', sans-serif; font-size: 0.62rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--testo-muted);
+  margin-top: 0.3rem;
+}
+.chi-card {
+  background: var(--marrone-scuro);
+  padding: 3.5rem 3rem; position: relative; overflow: hidden;
+}
+.chi-card::after {
+  content: '';
+  position: absolute; bottom: -3rem; right: -3rem;
+  width: 10rem; height: 10rem; border-radius: 50%;
+  border: 1px solid rgba(242,232,213,0.06);
+}
+.chi-card-title {
+  font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic;
+  color: var(--sabbia); margin-bottom: 2rem; line-height: 1.3;
+}
+.chi-list { list-style: none; }
+.chi-list li {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 0.75rem 0; border-bottom: 1px solid rgba(242,232,213,0.07);
+  font-size: 0.98rem; color: rgba(242,232,213,0.7); line-height: 1.5;
+}
+.chi-list li:last-child { border-bottom: none; }
+.ico { font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+.chi-tag {
+  display: inline-block; margin-top: 2rem;
+  background: var(--marrone-medio); color: var(--sabbia);
+  font-family: 'Nunito', sans-serif; font-size: 0.62rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.7rem 1.3rem;
+}
+
+/* ── MENU ── */
+.menu-section { background: var(--avorio); }
+.menu-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px; margin-top: 3.5rem;
+  background: var(--sabbia-scura);
+}
+.menu-card {
+  background: var(--avorio); padding: 2.8rem 2.5rem;
+  transition: background 0.3s;
+}
+.menu-card:hover { background: var(--sabbia); }
+.menu-icon { font-size: 1.8rem; margin-bottom: 1.3rem; display: block; }
+.menu-titolo {
+  font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic;
+  color: var(--marrone-scuro); margin-bottom: 1.3rem;
+}
+.menu-items { list-style: none; }
+.menu-items li {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0.55rem 0; border-bottom: 1px dashed rgba(107,58,31,0.15);
+  gap: 1rem;
+}
+.menu-items li:last-child { border-bottom: none; }
+.iname { font-size: 0.98rem; color: var(--testo); flex: 1; }
+.iprice {
+  font-family: 'Nunito', sans-serif; font-size: 0.72rem; font-weight: 600;
+  color: var(--marrone-medio); white-space: nowrap;
+}
+.menu-nota {
+  text-align: center; margin-top: 2rem;
+  font-size: 1rem; font-style: italic; color: var(--testo-muted);
+}
+
+/* ── SPECIALITÀ ── */
+.spec-section { background: var(--marrone-scuro); }
+.spec-section .label { color: var(--ocra); }
+.spec-section .titolo { color: var(--sabbia); }
+.spec-section .lineetta { background: var(--marrone-chiaro); }
+.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3.5rem; background: rgba(62,31,10,0.6); }
+.spec-card {
+  background: rgba(62,31,10,0.5); padding: 3rem 2.5rem;
+  border-top: 3px solid var(--marrone-medio);
+  transition: background 0.3s, border-top-color 0.3s;
+}
+.spec-card:hover { background: rgba(107,58,31,0.4); border-top-color: var(--ocra); }
+.spec-n {
+  font-family: 'Playfair Display', serif; font-size: 3.5rem;
+  color: rgba(242,232,213,0.05); line-height: 1; margin-bottom: -0.5rem;
+}
+.spec-nome {
+  font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic;
+  color: var(--sabbia); margin-bottom: 0.8rem;
+}
+.spec-desc { font-size: 0.98rem; color: rgba(242,232,213,0.55); line-height: 1.7; }
+
+/* ── RECENSIONI ── */
+.rec-section { background: var(--sabbia); }
+.rec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.rec-card {
+  background: var(--avorio); padding: 2.5rem;
+  border-top: 3px solid var(--sabbia-scura);
+  position: relative;
+  transition: border-top-color 0.3s;
+}
+.rec-card:hover { border-top-color: var(--ocra); }
+.virgolette {
+  position: absolute; top: 1.2rem; right: 1.8rem;
+  font-family: 'Playfair Display', serif; font-size: 5rem;
+  color: rgba(107,58,31,0.07); line-height: 1; pointer-events: none;
+}
+.rec-stars { color: var(--ocra); font-size: 0.9rem; margin-bottom: 1.2rem; }
+.rec-testo {
+  font-size: 1rem; line-height: 1.75; color: var(--testo);
+  margin-bottom: 1.5rem; font-style: italic;
+}
+.rec-autore {
+  font-family: 'Nunito', sans-serif; font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--marrone-medio);
+}
+.rec-data { font-size: 0.85rem; color: var(--testo-muted); margin-top: 0.2rem; }
+
+/* ── INFO ── */
+.info-section { background: var(--avorio); }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.info-block { margin-bottom: 2.5rem; }
+.info-label {
+  font-family: 'Nunito', sans-serif; font-size: 0.62rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--marrone-chiaro);
+  margin-bottom: 1rem;
+}
+.info-block p, .info-block a {
+  font-size: 1.05rem; color: var(--testo); line-height: 1.8; text-decoration: none;
+}
+.info-block a:hover { color: var(--marrone-medio); }
+.orari { width: 100%; border-collapse: collapse; }
+.orari tr { border-bottom: 1px solid var(--sabbia-scura); }
+.orari td { padding: 0.55rem 0; font-size: 0.98rem; color: var(--testo); }
+.orari td:last-child { text-align: right; color: var(--testo-muted); }
+.mappa-block {
+  background: var(--marrone-scuro); height: 260px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem; margin-top: 1.5rem; position: relative; overflow: hidden;
+}
+.mappa-block::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(107,58,31,0.5), transparent 70%);
+}
+.mappa-pin { font-size: 2.5rem; position: relative; }
+.mappa-addr {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  color: var(--sabbia); font-size: 1rem; text-align: center; line-height: 1.6;
+  position: relative;
+}
+.mappa-link {
+  font-family: 'Nunito', sans-serif; font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ocra);
+  text-decoration: none; border-bottom: 1px solid rgba(201,146,42,0.4);
+  padding-bottom: 0.1rem; position: relative;
+  transition: color 0.3s;
+}
+.mappa-link:hover { color: var(--sabbia); }
+.prenota-box {
+  background: var(--sabbia); padding: 2rem 2.5rem; margin-top: 1.5rem;
+}
+.prenota-box p {
+  font-size: 1rem; color: var(--testo-muted); font-style: italic;
+  line-height: 1.75; margin-bottom: 1.2rem;
+}
+.btn-tel {
+  display: inline-block;
+  background: var(--marrone); color: var(--sabbia);
+  font-family: 'Nunito', sans-serif; font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; padding: 0.9rem 1.8rem;
+  transition: background 0.3s;
+}
+.btn-tel:hover { background: var(--marrone-scuro); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--marrone-scuro);
+  padding: 4rem; text-align: center;
+  border-top: 3px solid var(--marrone-medio);
+  position: relative; overflow: hidden;
+}
+.footer-pattern {
+  position: absolute; inset: 0; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f2e8d5' fill-opacity='1'%3E%3Cpath d='M20 0l2 8-8-2 6 6-6 6 8-2-2 8 2-8 8 2-6-6 6-6-8 2z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif; font-size: 2rem; font-style: italic;
+  color: var(--sabbia); margin-bottom: 0.5rem; position: relative;
+}
+.footer-tag {
+  font-family: 'Lora', serif; font-size: 0.95rem; font-style: italic;
+  color: rgba(242,232,213,0.4); margin-bottom: 2rem; position: relative;
+}
+.footer-riga { width: 2rem; height: 2px; background: var(--ocra); margin: 0 auto 2rem; position: relative; }
+.footer-copy {
+  font-family: 'Nunito', sans-serif; font-size: 0.6rem; letter-spacing: 0.1em;
+  color: rgba(242,232,213,0.28); position: relative;
+}
+
+/* ── ANIMAZIONI ── */
+@keyframes su {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade { opacity: 0; transform: translateY(25px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fade.vis { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  .inner { padding: 0 1.5rem; }
+  .chi-grid, .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .menu-grid, .spec-grid, .rec-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="#">Trattoria Il Ponte</a>
+  <ul class="nav-links">
+    <li><a href="#chi">La Trattoria</a></li>
+    <li><a href="#menu">Menù</a></li>
+    <li><a href="#spec">Specialità</a></li>
+    <li><a href="#rec">Recensioni</a></li>
+    <li><a href="#info">Contatti</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-badge">✦ Ristorante Italiano · Firenze ✦</span>
+  <h1 class="hero-title">
+    Trattoria<br><em>Il Ponte</em>
+  </h1>
+  <p class="hero-sub">Via Pistoiese, 161 · Firenze · Dal cuore della Toscana</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="tel:055373661">📞 Prenota · 055 373661</a>
+    <a class="btn-outline" href="#menu">Scopri il menù</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">4,4</div>
+      <div class="hero-stat-label">Valutazione</div>
+    </div>
+    <div class="hero-sep"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">231</div>
+      <div class="hero-stat-label">Recensioni</div>
+    </div>
+    <div class="hero-sep"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">10–20€</div>
+      <div class="hero-stat-label">A persona</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section class="chi-siamo" id="chi">
+  <div class="inner">
+    <div class="chi-grid">
+      <div class="chi-testo fade">
+        <p class="label">La nostra storia</p>
+        <h2 class="titolo">Una cucina <em>vera e genuina</em></h2>
+        <div class="lineetta"></div>
+        <p>La Trattoria Il Ponte è uno di quei posti dove si torna sempre volentieri. Nel cuore di Firenze, in Via Pistoiese, troverete una cucina <strong>onesta, generosa e profondamente toscana</strong>.</p>
+        <p>Gestita con passione da una donna, ogni piatto è preparato con ingredienti scelti e con la cura di chi cucina davvero. Le porzioni sono abbondanti, i sapori autentici. Niente fronzoli — solo buona cucina come una volta.</p>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-n">4,4★</div><div class="stat-l">Valutazione Google</div></div>
+          <div class="stat-box"><div class="stat-n">231</div><div class="stat-l">Recensioni</div></div>
+          <div class="stat-box"><div class="stat-n">10–20€</div><div class="stat-l">A persona</div></div>
+          <div class="stat-box"><div class="stat-n">15€</div><div class="stat-l">Menù pranzo</div></div>
+        </div>
+      </div>
+      <div class="fade">
+        <div class="chi-card">
+          <h3 class="chi-card-title">Cosa ci rende speciali</h3>
+          <ul class="chi-list">
+            <li><span class="ico">🌿</span> Cucina casalinga autentica, preparata ogni giorno con cura</li>
+            <li><span class="ico">🍷</span> Pane e vino fai da te — come nelle vere trattorie di una volta</li>
+            <li><span class="ico">👩‍🍳</span> Di proprietà femminile, con carattere e passione vera</li>
+            <li><span class="ico">🪑</span> Tavolini all'aperto in estate, atmosfera accogliente e familiare</li>
+            <li><span class="ico">🚗</span> Disponibile anche consegna a domicilio e ritiro</li>
+          </ul>
+          <span class="chi-tag">Segnalato da 42 clienti abituali</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="inner">
+    <p class="label fade">Cosa mangiare</p>
+    <h2 class="titolo fade">Il nostro <em>menù</em></h2>
+    <div class="lineetta fade"></div>
+    <div class="menu-grid fade">
+      <div class="menu-card">
+        <span class="menu-icon">🍝</span>
+        <h3 class="menu-titolo">Primi Piatti</h3>
+        <ul class="menu-items">
+          <li><span class="iname">Pasta alla Carrettiera piccante</span><span class="iprice">~ 8€</span></li>
+          <li><span class="iname">Spaghetti al pomodoro fresco</span><span class="iprice">~ 7€</span></li>
+          <li><span class="iname">Penne al sugo della casa</span><span class="iprice">~ 7€</span></li>
+          <li><span class="iname">Pasta e fagioli</span><span class="iprice">~ 7€</span></li>
+          <li><span class="iname">Ribollita toscana</span><span class="iprice">~ 7€</span></li>
+        </ul>
+      </div>
+      <div class="menu-card">
+        <span class="menu-icon">🥩</span>
+        <h3 class="menu-titolo">Secondi Piatti</h3>
+        <ul class="menu-items">
+          <li><span class="iname">Baccalà in umido</span><span class="iprice">~ 10€</span></li>
+          <li><span class="iname">Funghi porcini trifolati</span><span class="iprice">~ 10€</span></li>
+          <li><span class="iname">Pollo alla cacciatora</span><span class="iprice">~ 9€</span></li>
+          <li><span class="iname">Bistecca (su prenotazione)</span><span class="iprice">~ 18€</span></li>
+        </ul>
+      </div>
+      <div class="menu-card">
+        <span class="menu-icon">🍎</span>
+        <h3 class="menu-titolo">Contorni & Dolci</h3>
+        <ul class="menu-items">
+          <li><span class="iname">Contorni di stagione</span><span class="iprice">~ 4€</span></li>
+          <li><span class="iname"
